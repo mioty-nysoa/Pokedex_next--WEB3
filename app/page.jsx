@@ -1,16 +1,10 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import './app.css';
 
-export default function Home() {
-  const [pokemons, setPokemons] = useState([]);
-
-  useEffect(() => {
-    fetch('https://pokeapi.co/api/v2/pokemon?limit=100')
-      .then((res) => res.json())
-      .then((data) => setPokemons(data.results));
-  }, []);
+export default async function Home() {
+  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=100');
+  const data = await res.json();
+  const pokemons = data.results;
 
   return (
     <div className="pokedex-container">
@@ -24,7 +18,7 @@ export default function Home() {
           const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
           return (
-            <div key={id} className="card">
+            <Link key={id} href={`/pokemon/${id}`} className="card">
               <span className="card-id">{paddedId}</span>
               <img
                 src={imgUrl}
@@ -34,7 +28,7 @@ export default function Home() {
                 className="card-img"
               />
               <h3 className="card-name">{pokemon.name}</h3>
-            </div>
+            </Link>
           );
         })}
       </div>
