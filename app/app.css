@@ -72,3 +72,57 @@
   border-color: #b181cc;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
 }
+.back-link {
+  display: inline-block;
+  margin: 100px;
+  color: #2b224d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 24px;
+  background-color: #b19ffb;
+  color: #2b224d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 100px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.detail-title {
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.detail-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+}
+
+.detail-types {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.type-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #d7dbff;
+  color: #2b224d;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.detail-meta {
+  margin-top: 8px;
+  font-weight: 500;
+}
